@@ -1,7 +1,8 @@
 @props([
-    'label',
+    'label' => '',
     'name',
-    'type' => 'text',
+    'value' => null,
+    'rows' => 3,
     'placeholder' => '',
     'error' => false,
     'class' => '',
@@ -15,9 +16,9 @@
     </label>
 @endif
 
-<textarea id="{{ $name }}" placeholder="{{ $placeholder }}" name="{{ $name }}"
-    {{ $attributes->merge(['class' => 'w-full px-4 py-1.5 rounded-lg text-gray-700 dark:text-gray-300 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent ' . $class]) }}>{{ old($name) }}</textarea>
+<textarea id="{{ $name }}" name="{{ $name }}" rows="{{ $rows }}" placeholder="{{ $placeholder }}"
+    {{ $attributes->merge(['class' => 'w-full px-4 py-1.5 rounded-lg text-gray-700 dark:text-gray-300 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent ' . $class]) }}>{{ $slot->isNotEmpty() ? $slot : old($name, $value) }}</textarea>
 
 @error($name)
-    <span class="text-red-500">{{ $message }}</span>
+    <span class="text-red-500 text-sm">{{ $message }}</span>
 @enderror

@@ -1,33 +1,35 @@
 <?php
 
-namespace App\Models;
+namespace App\Models\Example;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 
 // this is not real Model, just a template structure for copy paste purposes
-class TemplateStud extends Model
+class ExampleModel extends Model
 {
-    use SoftDeletes;
-    protected $table = 'template_studs';
+    // use SoftDeletes;
+    protected $table = 'example_models';
     protected $fillable = [
         'name',
         'description',
         'date',
         'number',
         'enum',
-        'foreign_id'
+        'foreign_id',
+        'hasmany',
     ];
 
     public function structure()
     {
         return [
             'parent' => null,
-            'table' => 'template-studs',
-            'title' => 'Template Stud',
+            'table' => 'example_models',
+            'title' => 'Example Model',
             'table_has_actions' => true,
             'table_has_timestamps' => true,
+            'canCreate' => true,
 
             'columns' => [
                 [
@@ -110,13 +112,13 @@ class TemplateStud extends Model
                     'inShowPage' => true,
                 ],
                 [
-                    'name' => 'foreign_id',
-                    'data' => 'foreign.name',
-                    'display_value' => 'foreigns.name',
+                    'name' => 'example_model_id',
+                    'data' => 'exampleModel.name',
+                    'display_value' => 'exampleModels.name',
                     'type' => 'select',
-                    'validation' => 'required|exists:foreigns,id',
-                    'label' => 'Foreign',
-                    'options' => TemplateStud::all()->pluck('name', 'id')->toArray(),
+                    'validation' => 'required|exists:example_models,id',
+                    'label' => 'Example Model',
+                    'options' => ExampleModel::all()->pluck('name', 'id')->toArray(),
                     'required' => true,
                     'inTable' => true,
                     'inCreateForm' => true,
@@ -124,40 +126,22 @@ class TemplateStud extends Model
                     'inShowPage' => true,
                 ],
 
-                // [
-                //     'name' => 'details',
-                //     'data' => 'details',
-                //     'display_value' => 'details',
-                //     'type' => 'has-many',
-                //     'validation' => 'nullable|array',
-                //     'label' => 'Details',
-                //     'required' => false,
-                //     'inTable' => false,
-                //     'inCreateForm' => true,
-                //     'inEditForm' => true,
-                //     'inShowPage' => true,
-                //     'fields' => [
-                //         [
-                //             'name' => 'product_id',
-                //             'type' => 'select',
-                //             'options' => Toko::all()->pluck('name', 'id')->toArray(),
-                //             'label' => 'Product',
-                //             'required' => true,
-                //         ],
-                //         [
-                //             'name' => 'quantity',
-                //             'type' => 'number',
-                //             'label' => 'Quantity',
-                //             'required' => true,
-                //         ],
-                //         [
-                //             'name' => 'price',
-                //             'type' => 'number',
-                //             'label' => 'Price',
-                //             'required' => true,
-                //         ],
-                //     ],
-                // ],
+                [
+                    'name' => 'hasmany',
+                    'data' => 'hasmany',
+                    'display_value' => 'hasmany',
+                    'type' => 'has-many',
+                    'validation' => 'nullable|array',
+                    'label' => 'Has Many',
+                    'options' => ExampleModel::all()->pluck('name', 'id')->toArray(),
+                    'option_value' => 'id',
+                    'option_label' => 'name',
+                    'required' => false,
+                    'inTable' => false,
+                    'inCreateForm' => true,
+                    'inEditForm' => true,
+                    'inShowPage' => true,
+                ],
             ]
         ];
     }
