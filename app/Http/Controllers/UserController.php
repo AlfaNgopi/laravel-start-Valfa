@@ -19,7 +19,7 @@ class UserController extends Controller
     public function index(Request $request)
     {
         if ($request->ajax()) {
-            $users = User::with('roles')->select('users.*');
+            $users = User::withoutSuperAdmin()->with('roles')->select('users.*');
             
             return DataTables::of($users)
                 ->addColumn('roles', function ($user) {
@@ -109,6 +109,7 @@ class UserController extends Controller
 
     public function show(User $user): View
     {
+        abort_if($user->id === 1, 404);
         $user->load('roles.permissions');
         
         return view('users.show', compact('user'));
@@ -116,6 +117,7 @@ class UserController extends Controller
 
     public function edit(User $user): View
     {
+        abort_if($user->id === 1, 404);
         $roles = Role::orderBy('name')->get();
         $user->load('roles');
 
@@ -124,6 +126,7 @@ class UserController extends Controller
 
     public function update(Request $request, User $user): RedirectResponse
     {
+        abort_if($user->id === 1, 404);
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email,'.$user->id],
@@ -150,6 +153,7 @@ class UserController extends Controller
 
     public function destroy(User $user): RedirectResponse
     {
+        abort_if($user->id === 1, 404);
         $user->delete();
 
         return to_route('users.index')->with('status', 'User deleted successfully.');

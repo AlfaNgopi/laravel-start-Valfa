@@ -3,6 +3,7 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -61,6 +62,11 @@ class User extends Authenticatable
             ->implode('');
     }
 
+    public function scopeWithoutSuperAdmin(Builder $query): Builder
+    {
+        return $query->where('users.id', '!=', 1);
+    }
+
     public function roles(): BelongsToMany
     {
         return $this->belongsToMany(Role::class);
@@ -94,5 +100,20 @@ class User extends Authenticatable
         }
 
         $this->roles()->detach($role->id);
+    }
+
+    public function transformed(): array
+    {
+        
+        return [
+            'id' => $this->id,
+            'name' => $this->name,
+            'initials' => $this->initials(),
+            'email' => $this->email,
+            'email_verified_at' => $this->email_verified_at,
+            'theme_preference' => $this->theme_preference,
+            'roles' => $this->roles->map(fn($role) => $role->transformed()),
+            
+        ];
     }
 }

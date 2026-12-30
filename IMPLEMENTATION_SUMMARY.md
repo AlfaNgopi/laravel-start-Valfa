@@ -94,11 +94,11 @@
 
 ### 5. API Controllers
 
-**Api\AuthController** (`app/Http/Controllers/Api/AuthController.php`)
+**Api\AuthApi** (`app/Http/Controllers/Api/AuthApi.php`)
 - `login()` - POST /api/login - Authenticate and return token
 - `logout()` - POST /api/logout - Revoke current token
 
-**Api\UserController** (`app/Http/Controllers/Api/UserController.php`)
+**Api\UserApi** (`app/Http/Controllers/Api/UserApi.php`)
 - `index()` - GET /api/users - List users (admin only)
 - `me()` - GET /api/me - Get authenticated user
 
@@ -146,12 +146,12 @@ Route::middleware(['auth'])->group(function () {
 
 **API Routes** (`routes/api.php`)
 ```php
-Route::post('/login', [AuthController::class, 'login']);
+Route::post('/login', [AuthApi::class, 'login']);
 
 Route::middleware('auth:sanctum')->group(function () {
-    Route::post('/logout', [AuthController::class, 'logout']);
-    Route::get('/me', [UserController::class, 'me']);
-    Route::get('/users', [UserController::class, 'index'])->middleware('role:admin');
+    Route::post('/logout', [AuthApi::class, 'logout']);
+    Route::get('/me', [UserApi::class, 'me']);
+    Route::get('/users', [UserApi::class, 'index'])->middleware('role:admin');
 });
 ```
 

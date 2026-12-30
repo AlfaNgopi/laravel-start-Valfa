@@ -115,12 +115,7 @@ class RoleController extends Controller
         $role->permissions()->sync($permissionsToSync);
         
         // Log untuk debugging
-        \Log::info('Role updated', [
-            'role_id' => $role->id,
-            'role_name' => $role->name,
-            'permissions_synced' => $permissionsToSync,
-            'permissions_count' => count($permissionsToSync)
-        ]);
+        
 
         return to_route('roles.index')->with('status', 'Role updated successfully.');
     }
