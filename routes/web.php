@@ -1,6 +1,6 @@
 <?php
 
-use App\Http\Controllers\Example\ExampleManyController;
+use App\Http\Controllers\Example\ManyController;
 use App\Http\Controllers\Example\ExampleController;
 use App\Http\Controllers\PermissionController;
 use App\Http\Controllers\RoleController;
@@ -65,21 +65,21 @@ Route::middleware(['auth'])->group(function () {
     Route::get('examples/export', [ExampleController::class, 'export'])->name('example_models.export')->middleware('permission:download-example_models');
     Route::get('examples/create', [ExampleController::class, 'create'])->name('example_models.create')->middleware('permission:create-example_models');
     Route::post('examples', [ExampleController::class, 'store'])->name('example_models.store')->middleware('permission:create-example_models');
-    Route::get('examples/{example}', [ExampleController::class, 'show'])->name('example_models.show')->middleware('permission:show-example_models');
-    Route::get('examples/{example}/edit', [ExampleController::class, 'edit'])->name('example_models.edit')->middleware('permission:edit-example_models');
-    Route::put('examples/{example}', [ExampleController::class, 'update'])->name('example_models.update')->middleware('permission:edit-example_models');
-    Route::delete('examples/{example}', [ExampleController::class, 'destroy'])->name('example_models.destroy')->middleware('permission:delete-example_models');
+    Route::get('examples/{object}', [ExampleController::class, 'show'])->name('example_models.show')->middleware('permission:show-example_models');
+    Route::get('examples/{object}/edit', [ExampleController::class, 'edit'])->name('example_models.edit')->middleware('permission:edit-example_models');
+    Route::put('examples/{object}', [ExampleController::class, 'update'])->name('example_models.update')->middleware('permission:edit-example_models');
+    Route::delete('examples/{object}', [ExampleController::class, 'destroy'])->name('example_models.destroy')->middleware('permission:delete-example_models');
 
     // Example Many Management - dengan permission check
-    Route::get('example-many', [ExampleManyController::class, 'index'])->name('example_many.index')->middleware('permission:view-example_many');
-    Route::get('example-many/indexTable', [ExampleManyController::class, 'indexTable'])->name('example_many.indexTable')->middleware('permission:view-example_many');
-    Route::get('example-many/export', [ExampleManyController::class, 'export'])->name('example_many.export')->middleware('permission:download-example_many');
-    Route::get('example-many/create', [ExampleManyController::class, 'create'])->name('example_many.create')->middleware('permission:create-example_many');
-    Route::post('example-many', [ExampleManyController::class, 'store'])->name('example_many.store')->middleware('permission:create-example_many');
-    Route::get('example-many/{exampleMany}', [ExampleManyController::class, 'show'])->name('example_many.show')->middleware('permission:show-example_many');
-    Route::get('example-many/{exampleMany}/edit', [ExampleManyController::class, 'edit'])->name('example_many.edit')->middleware('permission:edit-example_many');
-    Route::put('example-many/{exampleMany}', [ExampleManyController::class, 'update'])->name('example_many.update')->middleware('permission:edit-example_many');
-    Route::delete('example-many/{exampleMany}', [ExampleManyController::class, 'destroy'])->name('example_many.destroy')->middleware('permission:delete-example_many');
+    Route::get('manys', [ManyController::class, 'index'])->name('manys.index')->middleware('permission:view-manys');
+    Route::get('manys/indexTable', [ManyController::class, 'indexTable'])->name('manys.indexTable')->middleware('permission:view-manys');
+    Route::get('manys/export', [ManyController::class, 'export'])->name('manys.export')->middleware('permission:download-manys');
+    Route::get('manys/create', [ManyController::class, 'create'])->name('manys.create')->middleware('permission:create-manys');
+    Route::post('manys', [ManyController::class, 'store'])->name('manys.store')->middleware('permission:create-manys');
+    Route::get('manys/{object}', [ManyController::class, 'show'])->name('manys.show')->middleware('permission:show-manys');
+    Route::get('manys/{object}/edit', [ManyController::class, 'edit'])->name('manys.edit')->middleware('permission:edit-manys');
+    Route::put('manys/{object}', [ManyController::class, 'update'])->name('manys.update')->middleware('permission:edit-manys');
+    Route::delete('manys/{object}', [ManyController::class, 'destroy'])->name('manys.destroy')->middleware('permission:delete-manys');
 });
 
 require __DIR__.'/auth.php';

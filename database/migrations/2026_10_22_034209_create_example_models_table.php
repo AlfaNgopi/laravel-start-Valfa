@@ -13,11 +13,13 @@ return new class extends Migration
     {
         Schema::create('example_models', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
-            $table->string('description');
-            $table->date('date');
-            $table->integer('number');
-            $table->enum('enum', ['option1', 'option2', 'option3']);
+            $table->string('name')->nullable();
+            $table->string('description')->nullable();
+            $table->date('date')->nullable();
+            $table->integer('number')->nullable();
+            $table->enum('enum', ['option1', 'option2', 'option3'])->nullable();
+            $table->boolean('checkbox')->nullable();
+            $table->foreignId('example_model_id')->nullable()->constrained('example_models');
             $table->timestamps();
         });
     }

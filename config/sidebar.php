@@ -41,8 +41,8 @@ return [
         'title' => 'Example',
         'icon' => 'fas-list',
         // 'route' => 'examples.index',
-        'active' => ['example_models*', 'example_many*'],
-        'permission' => ['view-example_models', 'view-example_many'],
+        'active' => ['example_models*', 'many*'],
+        'permission' => ['view-example_models', 'view-manys'],
         'children' => [
             [
                 'title' => 'Examples',
@@ -54,9 +54,9 @@ return [
             [
                 'title' => 'Example Many',
                 'icon' => 'fas-list',
-                'route' => 'example_many.index',
-                'active' => 'example_many*',
-                'permission' => 'view-example_many',
+                'route' => 'manys.index',
+                'active' => 'manys*',
+                'permission' => 'view-manys',
             ],
         ],
 

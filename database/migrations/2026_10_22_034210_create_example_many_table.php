@@ -11,9 +11,8 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('example_many', function (Blueprint $table) {
+        Schema::create('manys', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('example_model_id')->constrained()->onDelete('cascade');
             $table->string('name');
             $table->timestamps();
         });
@@ -24,6 +23,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('example_many');
+        Schema::dropIfExists('manys');
     }
 };

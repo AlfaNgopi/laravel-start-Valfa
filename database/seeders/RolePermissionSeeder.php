@@ -40,13 +40,13 @@ class RolePermissionSeeder extends Seeder
             'download-example_models',
             'delete-example_models',
 
-            //ExampleMany permissions
-            'view-example_many',
-            'show-example_many',
-            'create-example_many',
-            'edit-example_many',
-            'download-example_many',
-            'delete-example_many',
+            //Many permissions
+            'view-manys',
+            'show-manys',
+            'create-manys',
+            'edit-manys',
+            'download-manys',
+            'delete-manys',
         ];
 
         foreach ($permissions as $permissionName) {

@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 
 use App\Http\Controllers\Controller;
 use App\Models\Example\ExampleModel;
+use Illuminate\Support\Facades\DB;
 use Yajra\DataTables\Facades\DataTables;
 
 // this is not real controller, just a template for dynamic CRUD operations
@@ -38,16 +39,16 @@ class ExampleController extends Controller
                 ->addColumn('actions', function ($row) {
                     $actions = '';
                     
-                    if (auth()->user()->hasPermission('show-example')) {
-                        $actions .= '<a href="' . route('example.show', $row) . '" class="text-green-600 dark:text-green-400 hover:underline mr-3">View</a>';
+                    if (auth()->user()->hasPermission('show-example_models')) {
+                        $actions .= '<a href="' . route('example_models.show', $row) . '" class="text-green-600 dark:text-green-400 hover:underline mr-3">View</a>';
                     }
                     
-                    if (auth()->user()->hasPermission('edit-example')) {
-                        $actions .= '<a href="' . route('example.edit', $row) . '" class="text-blue-600 dark:text-blue-400 hover:underline mr-3">Edit</a>';
+                    if (auth()->user()->hasPermission('edit-example_models')) {
+                        $actions .= '<a href="' . route('example_models.edit', $row) . '" class="text-blue-600 dark:text-blue-400 hover:underline mr-3">Edit</a>';
                     }
                     
-                    if (auth()->user()->hasPermission('delete-example')) {
-                        $actions .= '<form action="' . route('example.destroy', $row) . '" method="POST" class="inline" onsubmit="return confirm(\'Are you sure?\')">
+                    if (auth()->user()->hasPermission('delete-example_models')) {
+                        $actions .= '<form action="' . route('example_models.destroy', $row) . '" method="POST" class="inline" onsubmit="return confirm(\'Are you sure?\')">
                             ' . csrf_field() . method_field('DELETE') . '
                             <button type="submit" class="text-red-600 dark:text-red-400 hover:underline">Delete</button>
                         </form>';
@@ -83,9 +84,18 @@ class ExampleController extends Controller
             ...$this->model->getValidationRules()
         ]);
 
-        $object = ExampleModel::create($validatedData);
+        DB::transaction(function () use ($validatedData, $request, &$object) {
+            //unset hasmany
+            unset($validatedData['hasmany']);
+            $object = ExampleModel::create($validatedData);
 
-        return redirect()->route('example.index')->with('success', 'Example created successfully.');
+            // Attach related many-to-many relationships if provided
+            if ($request->has('hasmany')) {
+                $object->manys()->sync($request->input('hasmany'));
+            }
+        });
+
+        return redirect()->route('example_models.index')->with('success', 'Example created successfully.');
     }
 
     public function edit(ExampleModel $object)
@@ -101,13 +111,25 @@ class ExampleController extends Controller
             ...$this->model->getValidationRules()
         ]);
 
-        $object->update($validatedData);
+        DB::transaction(function () use ($object, $validatedData, $request) {
 
-        return redirect()->route('example.index')->with('success', 'Example updated successfully.');
+            //unset hasmany
+            unset($validatedData['hasmany']);
+            $object->update($validatedData);
+
+            // Sync related many-to-many relationships if provided
+            if ($request->has('hasmany')) {
+                $object->manys()->sync($request->input('hasmany'));
+            }
+        });
+
+        
+
+        return redirect()->route('example_models.index')->with('success', 'Example updated successfully.');
     }
     public function destroy(ExampleModel $object)
     {
         $object->delete();
-        return redirect()->route('example.index')->with('success', 'Example deleted successfully.');
+        return redirect()->route('example_models.index')->with('success', 'Example deleted successfully.');
     }
 }

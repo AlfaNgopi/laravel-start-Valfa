@@ -129,9 +129,9 @@
                             @enderror
                         </div>
 
-                    @elseif(in_array($column['type'], ['has-many', 'hasmany']))
+                    @elseif(in_array($column['type'], ['many-to-many', 'manytomany']))
                         <div class="mb-4">
-                            <x-forms.hasmany
+                            <x-forms.manytomany
                                 :label="$colLabel"
                                 :name="$colName"
                                 :options="$column['options'] ?? []"

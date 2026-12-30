@@ -111,29 +111,29 @@ class ExampleModel extends Model
                     'inEditForm' => true,
                     'inShowPage' => true,
                 ],
-                [
-                    'name' => 'example_model_id',
-                    'data' => 'exampleModel.name',
-                    'display_value' => 'exampleModels.name',
-                    'type' => 'select',
-                    'validation' => 'required|exists:example_models,id',
-                    'label' => 'Example Model',
-                    'options' => ExampleModel::all()->pluck('name', 'id')->toArray(),
-                    'required' => true,
-                    'inTable' => true,
-                    'inCreateForm' => true,
-                    'inEditForm' => true,
-                    'inShowPage' => true,
-                ],
+                // [
+                //     'name' => 'example_model_id',
+                //     'data' => 'exampleModel.name',
+                //     'display_value' => 'exampleModels.name',
+                //     'type' => 'select',
+                //     'validation' => 'nullable|exists:example_models,id',
+                //     'label' => 'Example Model',
+                //     'options' => ExampleModel::all()->pluck('name', 'id')->toArray(),
+                //     'required' => false,
+                //     'inTable' => true,
+                //     'inCreateForm' => true,
+                //     'inEditForm' => true,
+                //     'inShowPage' => true,
+                // ],
 
                 [
                     'name' => 'hasmany',
                     'data' => 'hasmany',
                     'display_value' => 'hasmany',
-                    'type' => 'has-many',
+                    'type' => 'many-to-many',
                     'validation' => 'nullable|array',
                     'label' => 'Has Many',
-                    'options' => ExampleModel::all()->pluck('name', 'id')->toArray(),
+                    'options' => Many::all()->pluck('name', 'id')->toArray(),
                     'option_value' => 'id',
                     'option_label' => 'name',
                     'required' => false,
@@ -144,6 +144,17 @@ class ExampleModel extends Model
                 ],
             ]
         ];
+    }
+
+    //relasi
+    public function exampleModel()
+    {
+        return $this->belongsTo(ExampleModel::class, 'example_model_id');
+    }
+    
+    public function manys()
+    {
+        return $this->belongsToMany(Many::class, 'example_manys', 'example_model_id', 'many_id');
     }
 
     //untuk keluaran api

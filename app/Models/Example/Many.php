@@ -4,17 +4,15 @@ namespace App\Models\Example;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use App\Models\Example\ExampleModel;
 
 
 // this is not real Model, just a template structure for copy paste purposes
 
-class ExampleMany extends Model
+class Many extends Model
 {
     // use SoftDeletes;
-    protected $table = 'example_many';
+    protected $table = 'manys';
     protected $fillable = [
-        'example_model_id',
         'name',
     ];
 
@@ -22,26 +20,12 @@ class ExampleMany extends Model
     {
         return [
             'parent' => null,
-            'table' => 'example_many',
-            'title' => 'Example Many',
+            'table' => 'manys',
+            'title' => 'Many',
             'table_has_actions' => true,
             'table_has_timestamps' => true,
 
             'columns' => [
-                [
-                    'name' => 'example_model_id',
-                    'data' => 'exampleModel.name',
-                    'display_value' => 'exampleModels.name',
-                    'type' => 'select',
-                    'validation' => 'required|exists:example_models,id',
-                    'label' => 'Example Model',
-                    'options' => ExampleModel::all()->pluck('name', 'id')->toArray(),
-                    'required' => true,
-                    'inTable' => true,
-                    'inCreateForm' => true,
-                    'inEditForm' => true,
-                    'inShowPage' => true,
-                ],
                 [
                     'name' => 'name',
                     'data' => 'name',
@@ -55,14 +39,12 @@ class ExampleMany extends Model
                     'inEditForm' => true,
                     'inShowPage' => true,
                 ],
-                
-                
-                
-
-                
+             
             ]
         ];
     }
+
+    
 
     //untuk keluaran api
     public function transformed()

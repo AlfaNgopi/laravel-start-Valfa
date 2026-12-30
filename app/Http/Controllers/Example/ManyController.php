@@ -5,24 +5,24 @@ namespace App\Http\Controllers\Example;
 use Illuminate\Http\Request;
 
 use App\Http\Controllers\Controller;
-use App\Models\Example\ExampleMany;
+use App\Models\Example\Many;
 use Yajra\DataTables\Facades\DataTables;
 
 // this is not real controller, just a template for dynamic CRUD operations
-class ExampleManyController extends Controller
+class ManyController extends Controller
 {
-    protected ExampleMany $model;
+    protected Many $model;
 
 
     public function __construct()
     {
-        $this->model = new ExampleMany();
+        $this->model = new Many();
     }
 
 
     public function index()
     {
-        $structure = (new ExampleMany())->structure();
+        $structure = (new Many())->structure();
         return view('dynamiccrud.index', $structure);
     }
 
@@ -30,7 +30,7 @@ class ExampleManyController extends Controller
     {
         if (request()->ajax()) {
 
-            $objects = ExampleMany::query();
+            $objects = Many::query();
             
             return DataTables::of($objects)
                 ->addIndexColumn()
@@ -38,16 +38,16 @@ class ExampleManyController extends Controller
                 ->addColumn('actions', function ($row) {
                     $actions = '';
                     
-                    if (auth()->user()->hasPermission('show-example-many')) {
-                        $actions .= '<a href="' . route('example-many.show', $row) . '" class="text-green-600 dark:text-green-400 hover:underline mr-3">View</a>';
+                    if (auth()->user()->hasPermission('show-manys')) {
+                        $actions .= '<a href="' . route('manys.show', $row) . '" class="text-green-600 dark:text-green-400 hover:underline mr-3">View</a>';
                     }
                     
-                    if (auth()->user()->hasPermission('edit-example-many')) {
-                        $actions .= '<a href="' . route('example-many.edit', $row) . '" class="text-blue-600 dark:text-blue-400 hover:underline mr-3">Edit</a>';
+                    if (auth()->user()->hasPermission('edit-manys')) {
+                        $actions .= '<a href="' . route('manys.edit', $row) . '" class="text-blue-600 dark:text-blue-400 hover:underline mr-3">Edit</a>';
                     }
                     
-                    if (auth()->user()->hasPermission('delete-example-many')) {
-                        $actions .= '<form action="' . route('example-many.destroy', $row) . '" method="POST" class="inline" onsubmit="return confirm(\'Are you sure?\')">
+                    if (auth()->user()->hasPermission('delete-manys')) {
+                        $actions .= '<form action="' . route('manys.destroy', $row) . '" method="POST" class="inline" onsubmit="return confirm(\'Are you sure?\')">
                             ' . csrf_field() . method_field('DELETE') . '
                             <button type="submit" class="text-red-600 dark:text-red-400 hover:underline">Delete</button>
                         </form>';
@@ -63,7 +63,7 @@ class ExampleManyController extends Controller
         }
     }
 
-    public function show(ExampleMany $object)
+    public function show(Many $object)
     {
         $structure = $object->structure();
         $data = $object;
@@ -72,7 +72,7 @@ class ExampleManyController extends Controller
 
     public function create()
     {
-        $structure = (new ExampleMany())->structure();
+        $structure = (new Many())->structure();
         // dd($structure);
         return view('dynamiccrud.create', $structure);
     }
@@ -83,19 +83,19 @@ class ExampleManyController extends Controller
             ...$this->model->getValidationRules()
         ]);
 
-        $object = ExampleMany::create($validatedData);
+        $object = Many::create($validatedData);
 
-        return redirect()->route('example-many.index')->with('success', 'ExampleMany created successfully.');
+        return redirect()->route('manys.index')->with('success', 'Many created successfully.');
     }
 
-    public function edit(ExampleMany $object)
+    public function edit(Many $object)
     {
         $structure = $object->structure();
         $data = $object;
         return view('dynamiccrud.edit', array_merge($structure, ['data' => $data]));
     }
 
-    public function update(Request $request, ExampleMany $object)
+    public function update(Request $request, Many $object)
     {
         $validatedData = $request->validate([
             ...$this->model->getValidationRules()
@@ -103,11 +103,12 @@ class ExampleManyController extends Controller
 
         $object->update($validatedData);
 
-        return redirect()->route('example-many.index')->with('success', 'ExampleMany updated successfully.');
+        return redirect()->route('manys.index')->with('success', 'Many updated successfully.');
     }
-    public function destroy(ExampleMany $object)
+    public function destroy(Many $object)
     {
+        // dd($object);
         $object->delete();
-        return redirect()->route('example-many.index')->with('success', 'ExampleMany deleted successfully.');
+        return redirect()->route('manys.index')->with('success', 'Many deleted successfully.');
     }
 }
